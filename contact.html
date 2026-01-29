@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muziekschool H&amp;J – Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    .success-message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: #e6f7ec;
+      color: #0f5132;
+      border: 1px solid #badbcc;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container topbar">
+    <div class="brand">
+      <a href="index.html" class="logo-link">
+        <img src="img/logo-hj.png" alt="Logo Muziekschool H&J">
+      </a>
+      <div>
+        <div class="title">Muziekschool H&amp;J</div>
+        <div class="subtitle">Koperblazers &amp; saxofoon – modern en toegankelijk</div>
+      </div>
+    </div>
+
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="over-ons.html">Over ons</a></li>
+        <li><a href="tarieven.html">Tarieven</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <h1>Contact</h1>
+
+  <p>
+    Heeft u vragen over de lessen of wilt u een proefles plannen?
+    Vul het formulier hieronder in. Wij nemen zo spoedig mogelijk contact met u op.
+  </p>
+
+  <!-- FORMULIER -->
+  <form id="contact-form">
+    <div>
+      <label for="naam">Naam</label><br>
+      <input type="text" id="naam" name="naam" required placeholder="Uw naam">
+    </div>
+
+    <div>
+      <label for="email">E-mailadres</label><br>
+      <input type="email" id="email" name="email" required placeholder="uwmail@voorbeeld.nl">
+    </div>
+
+    <div>
+      <label for="bericht">Bericht</label><br>
+      <textarea id="bericht" name="bericht" required placeholder="Waarmee kunnen wij u helpen?"></textarea>
+    </div>
+
+    <button type="submit">Versturen</button>
+  </form>
+
+  <!-- SUCCESMELDING -->
+  <div id="successMessage" class="success-message">
+    <span>✔️</span>
+    <div>Uw bericht is succesvol verzonden.</div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>
+      <strong>Muziekschool H&amp;J</strong> – Koperblazers &amp; Saxofoon
+    </p>
+    <p>
+      © 2026 Muziekschool H&amp;J. Alle rechten voorbehouden. |
+      <a href="contact.html">Contact</a>
+    </p>
+  </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+  const form = document.getElementById("contact-form");
+  const successMessage = document.getElementById("successMessage");
+
+  successMessage.style.display = "none";
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    fetch("https://formspree.io/f/mnjvprrl", {
+      method: "POST",
+      body: formData,
+      headers: {
+        "Accept": "application/json"
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        successMessage.style.display = "flex";
+        form.reset();
+
+        setTimeout(() => {
+          successMessage.style.display = "none";
+        }, 4000);
+      } else {
+        alert("Er ging iets mis. Probeer het later opnieuw.");
+      }
+    })
+    .catch(() => {
+      alert("Er ging iets mis met het verzenden.");
+    });
+  });
+</script>
+
+</body>
+</html>
+
